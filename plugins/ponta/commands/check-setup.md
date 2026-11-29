@@ -1,5 +1,5 @@
 ---
-description: Checks that Ponta can reach your PCs, shows which tools are ready, and suggests jobs to try. It changes nothing unless you say yes to a test note.
+description: Checks that Ponta can reach your PCs, shows which tools are ready, and suggests jobs to try. It changes nothing unless you say yes to a test note, and it saves nothing to your AI app's memory unless you say yes.
 ---
 
 Check my Ponta setup and show me what you can do.
@@ -19,3 +19,7 @@ End with these three example jobs I could ask you to do next. Say which ones the
 3. Ask from your phone, run on your PC: From the AI app on my phone: find the five largest files in the Downloads folder on my PC and tell me their names and sizes. Only list them. Do not open, move or change anything.
 Last, offer to write a short test note called Ponta check.txt on my Desktop, so I can see a change made on my PC.
 Only write it if I say yes. If I do, tell me I can delete it whenever I like.
+
+Finish with one last offer. Ask if I would like you to save this one-line note to your own memory: "I use Ponta to work on my Windows PC, so use its tools when I ask for something on my PC."
+Only save it if I say yes, and only with your own memory feature. If you have no memory feature, say so and skip it.
+Ponta does not save or store this note. Tell me I can ask you to remove it from your memory whenever I like.
