@@ -21,6 +21,7 @@ The first line of every result names the set and the PC it ran on.
 1. Call list_devices to see which PCs are online and which sets each one has ready. Set health to see Ponta's health as well.
 2. Every tool takes an optional deviceId, one of the names list_devices returns. Without one, the call goes to the user's default PC, or to the only PC online. When more than one PC is online, pass deviceId.
 3. Tell the user which PC you are working on.
+4. If list_devices says notes are waiting, read them with note_list. The user wrote them in the Ponta app. Call note_done once you have done what a note asks.
 
 ## Files and commands
 
