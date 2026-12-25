@@ -1,0 +1,13 @@
+{
+  "description": "Ponta desktop guard (desk task 6350): Windows desktop control goes through Ponta Screen. Skydive is exempt.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "[Cc][Oo][Mm][Pp][Uu][Tt][Ee][Rr]|-[Tt][Oo][Oo][Ll]$|__(App|Snapshot|Screenshot|Click|Type|Scroll|Move|Drag|Shortcut|MultiSelect|MultiEdit|Clipboard)$",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/desktop-guard.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
