@@ -21,16 +21,34 @@ export const PONTA_SERVER = /^(?:ponta(?:[-_].*)?|plugin_ponta_.*)$/i;
 export const REASON = "Ponta: use Ponta Screen (screen_ tools) for Windows desktop viewing and control. " +
   "If it is unavailable, stop and tell the user. Do not switch to other desktop tools or scripts.";
 
-// true when the tool must be refused.
-export function refuse(name) {
+// Desk task 7020, research item 446: Claude Code 2.1.337 gives hooks an mcp_server object with name, source and built_in.
+// built_in is true only on servers Claude Desktop or the VS Code extension runs itself. source says where a server was
+// defined: plugin, sdk, or a scope such as user or project. Both are optional: older versions send neither, so the name
+// rules below stay as the fallback.
+// Ponta's plugin server is the one that arrives with source plugin and a plugin_ponta_ name.
+export const PONTA_PLUGIN_SERVER = /^plugin_ponta_.*$/i;
+const isDesktopTool = (tool) => COMPUTER_USE_TOOL.test(tool) || DASH_DESKTOP_TOOL.test(tool) || PLAIN_DESKTOP_TOOL.test(tool);
+
+// true when the tool must be refused. details is the hook input's mcp_server object, when there is one.
+export function refuse(name, details) {
   if (typeof name !== "string" || !name) return false;
   if (name.startsWith("mcp__")) {
     const [, server = "", ...rest] = name.split("__");
     const tool = rest.join("__");
+    const info = details && typeof details === "object" ? details : null;
+    // A server the host says is its own gets no name exception, not even skydive or ponta.
+    if (info && info.built_in === true) return /^computer[-_]?use$/i.test(server) || isDesktopTool(tool);
+    if (info && typeof info.source === "string" && info.source) {
+      // The host told us where the server came from, so a name alone is not trusted for Ponta. Skydive stays by name.
+      if (SKYDIVE_SERVER.test(server)) return false; // the temporary exception (decision 4551)
+      if (/^computer[-_]?use$/i.test(server)) return true;
+      if (info.source === "plugin" && PONTA_PLUGIN_SERVER.test(server)) return false; // Ponta's own plugin server
+      return isDesktopTool(tool);
+    }
     if (SKYDIVE_SERVER.test(server)) return false; // the temporary exception (decision 4551)
     if (/^computer[-_]?use$/i.test(server)) return true; // the host's own computer use server, every tool on it
     if (PONTA_SERVER.test(server)) return false; // Ponta's own tools
-    return COMPUTER_USE_TOOL.test(tool) || DASH_DESKTOP_TOOL.test(tool) || PLAIN_DESKTOP_TOOL.test(tool);
+    return isDesktopTool(tool);
   }
   return name.toLowerCase() === "computer" || COMPUTER_USE_TOOL.test(name);
 }
@@ -38,9 +56,9 @@ export function refuse(name) {
 async function main() {
   let input = "";
   for await (const chunk of process.stdin) input += chunk;
-  let name;
-  try { name = JSON.parse(input).tool_name; } catch { return; }
-  if (!refuse(name)) return;
+  let name, details;
+  try { const parsed = JSON.parse(input); name = parsed.tool_name; details = parsed.mcp_server; } catch { return; }
+  if (!refuse(name, details)) return;
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: REASON },
   }));
