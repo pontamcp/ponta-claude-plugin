@@ -7,6 +7,8 @@
 // (worker\test\desktop-guard-check.mjs checks that they match).
 export const COMPUTER_USE_TOOL = /^(?:computer[-_]?use(?:[-_](?:preview|\d{8}))?|computer_\d{8}|mcp__computer[-_]use__computer)$/i;
 export const DASH_DESKTOP_TOOL = /^(?:app|launch|state|snapshot|screenshot|clipboard|click|type|resize|switch|scroll|drag|move|shortcut|key|multiselect|multiedit)-tool$/i;
+// Task 7071, research item 695: Freefall's desktop tools. Equals FREEFALL_DESKTOP_TOOL in worker\src\custom.ts.
+export const FREEFALL_DESKTOP_TOOL = /^freefall_(?:act|point|run_task|observe|set_mode)$/i;
 // Review round 2, finding 1: a common Windows desktop server names its tools with no suffix. The hook sees one name at a
 // time, not the server's tool set, so it matches the exact capitalised names only. docs\desktop-control.md names the
 // limit: another server's tool named exactly Click or Snapshot is refused too.
@@ -27,7 +29,7 @@ export const REASON = "Ponta: use Ponta Screen (screen_ tools) for Windows deskt
 // rules below stay as the fallback.
 // Ponta's plugin server is the one that arrives with source plugin and a plugin_ponta_ name.
 export const PONTA_PLUGIN_SERVER = /^plugin_ponta_.*$/i;
-const isDesktopTool = (tool) => COMPUTER_USE_TOOL.test(tool) || DASH_DESKTOP_TOOL.test(tool) || PLAIN_DESKTOP_TOOL.test(tool);
+const isDesktopTool = (tool) => COMPUTER_USE_TOOL.test(tool) || DASH_DESKTOP_TOOL.test(tool) || PLAIN_DESKTOP_TOOL.test(tool) || FREEFALL_DESKTOP_TOOL.test(tool);
 
 // true when the tool must be refused. details is the hook input's mcp_server object, when there is one.
 export function refuse(name, details) {

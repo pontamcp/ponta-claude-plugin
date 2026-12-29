@@ -3,7 +3,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "[Cc][Oo][Mm][Pp][Uu][Tt][Ee][Rr]|-[Tt][Oo][Oo][Ll]$|__(App|Snapshot|Screenshot|Click|Type|Scroll|Move|Drag|Shortcut|MultiSelect|MultiEdit|Clipboard)$",
+        "matcher": "[Cc][Oo][Mm][Pp][Uu][Tt][Ee][Rr]|-[Tt][Oo][Oo][Ll]$|__(App|Snapshot|Screenshot|Click|Type|Scroll|Move|Drag|Shortcut|MultiSelect|MultiEdit|Clipboard)$|__[Ff][Rr][Ee][Ee][Ff][Aa][Ll][Ll]_([Aa][Cc][Tt]|[Pp][Oo][Ii][Nn][Tt]|[Rr][Uu][Nn]_[Tt][Aa][Ss][Kk]|[Oo][Bb][Ss][Ee][Rr][Vv][Ee]|[Ss][Ee][Tt]_[Mm][Oo][Dd][Ee])$",
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/desktop-guard.mjs\"", "timeout": 10 }
         ]
